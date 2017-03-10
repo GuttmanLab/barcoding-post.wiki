@@ -8,7 +8,7 @@ The read's original name is `HISEQ:623:HY5KHBCXX:2:2206:7231:7108`, and four tag
 
 ## Installation
 
-Simply clone the repository and run the scripts from the repo directory. A more official packaging and distribution method may be developed in the future, but it's very low priority. The NumPy and Pysam modules are required. The code currently works with NumPy v1.7.1 and Pysam v0.9.0. The code is not compatible with Python 3.
+Simply clone the repository and run the scripts from the repo directory. A more official packaging and distribution method may be developed in the future, but it's very low priority. The NumPy and Pysam modules are required, as is the Hi-Corrector software here: <http://zhoulab.usc.edu/Hi-Corrector/>. The code currently works with NumPy v1.7.1 and Pysam v0.9.0. The code is not compatible with Python 3.
 
 ## General post-processing pipeline usage
 
