@@ -1,10 +1,10 @@
 ## Introduction
 
-This repository contains programs for the post-processing of SPRITE data. The SPRITE pipeline results in a BAM file in which the names of each record have had a corresponding barcode (consisting of tags) appended. An example SAM record:
+This repository contains programs for the post-processing of SPRITE data. The SPRITE pipeline results in a BAM file in which the names of each record have had a corresponding barcode (consisting of tags) appended. As an example, suppose a SAM record has the following name:
 
-   `HISEQ:623:HY5KHBCXX:2:2206:7231:7108::[DPM6A5][NYBot35_Stg][Odd2Bo79][Even2Bo19][Odd2Bo69]  16  chr2    161089087   22  58S46M  *   0   0   TGACAACTTAATTGAATACACCGTTTGACTTGTCATGTCTTCCGATCTCTGTCGTTTTAAAGTCACTGAGTCCTCAGTCTTTAAAACAACAGTCAGTAGGCAGC    GG@G1HHEG<1G<1IHD0<0@GCD1@HH@HEHHHIHFC/E<01HCHG@CC/HCEHHIIIHD11CH?F<1HEGEHEEIHEIHEC1HHHHFHEFC@@D1@C11G@<  AS:i:92 XN:i:0  XM:i:0  XO:i:0  XG:i:0  NM:i:0  MD:Z:46 YT:Z:UU`
+   `HISEQ:623:HY5KHBCXX:2:2206:7231:7108::[DPM6A5][NYBot35_Stg][NOT_FOUND][Even2Bo19][Odd2Bo69]`
 
-In this case, the read's original name is `HISEQ:623:HY5KHBCXX:2:2206:7231:7108`, and five tags were found: `DPM6A5`, `NYBot35_Stg`, `Odd2Bo79`, `Even2Bo19`, `Odd2Bo69`. Missing tags should be represented as `[NOT_FOUND]`. Be aware that the main post-processing code assumes that tags were successfully identified in all reads; reads with `[NOT_FOUND]` tags should have been filtered out previously.
+The read's original name is `HISEQ:623:HY5KHBCXX:2:2206:7231:7108`, and four tags were found: `DPM6A5`, `NYBot35_Stg`, `Even2Bo19`, `Odd2Bo69`. Note that this read was expected to have five tags, but the tag in the third position was not successfully identified. Unidentified tags are represented with `[NOT_FOUND]`. Be aware that the main post-processing code assumes that all tags were successfully identified in the input reads; reads with `[NOT_FOUND]` tags should have been filtered out previously.
 
 ## Installation
 
