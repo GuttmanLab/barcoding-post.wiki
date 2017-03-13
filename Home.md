@@ -53,7 +53,10 @@ Simply run `get_contacts.py` with the following flags:
 * `--chromosome`: For intrachromosomal heatmaps, one of "chr1", "chr2", ..., "chrX". For interchromosomal heatmaps, "genome".
 * `--min_cluster_size` and `--max_cluster_size`: Ignore clusters that fall outside these parameters, i.e, clusters that are too big or too small. Default: 2 to 1000.
 * `--resolution`: The binning resolution in nt. Default: 1000000 (1 Mb).
-* `--downweighting`: The downweighting strategy, either "none" or "n_minus_one". If no downweighting is applied, each contact contributes a value of 1 to the contact matrix in step 2. If the n_minus_one strategy is applied, each contact contributes a value of 1/(N - 1), where N is the size of the corresponding cluster. For example, a contact from a 5-cluster will contribute 1/4.
+* `--downweighting`: The downweighting strategy, one of "none", "n_minus_one", and "two_over_n".
+    * none: Each contact contributes a value of 1 to the contact matrix in step 2. For example, a contact from a 5-cluster will contribute 1.
+    * n_minus_one: Each contact contributes a value of 1/(N - 1), where N is the size of the corresponding cluster. For example, a contact from a 5-cluster will contribute 1/4.
+    * n_over_two: Each contact contributes a value of 2/N, where N is the size of the corresponding cluster. For example, a contact from a 5-cluster will contribute 2/5.
 * `--hicorrector`: The path to the Hi-Corrector ic executable. This defaults to the correct location on the Guttman Lab workstation.
 * `--iterations`: The number of iterations to perform when running Hi-Corrector. Default: 100.
 
